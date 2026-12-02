@@ -16,10 +16,10 @@ var r2=function(v){return Math.round(v*100)/100;};
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show');},2200);}
 
 /* ------------------------------------------------------------------ deadline / ribbon / end card */
-var DEADLINE_MS=Date.parse('2026-12-02T18:00:00Z');
+var DEADLINE_MS=Date.parse('2026-12-09T18:00:00Z');
 function daysLeft(now){ if(now>=DEADLINE_MS) return -1;
   var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Phoenix',year:'numeric',month:'2-digit',day:'2-digit'});
-  var t0=Date.parse(fmt.format(new Date(now))+'T00:00:00Z'), t1=Date.parse('2026-12-02T00:00:00Z');
+  var t0=Date.parse(fmt.format(new Date(now))+'T00:00:00Z'), t1=Date.parse('2026-12-09T00:00:00Z');
   return Math.round((t1-t0)/86400000); }
 function countdownLabel(d){return d>=2?d+' days left':d===1?'1 day left':d===0?'last day':'';}
 function endCard(){
